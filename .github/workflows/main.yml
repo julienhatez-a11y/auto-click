@@ -1,0 +1,20 @@
+name: Build AutoClicker
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pynput pyinstaller
+      - run: pyinstaller --onefile --windowed --name AutoClicker autoclicker_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoClicker
+          path: dist/AutoClicker.exe
